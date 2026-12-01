@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+*.pcap
+*.zip
+old/
+__pycache__/
+.venv/
