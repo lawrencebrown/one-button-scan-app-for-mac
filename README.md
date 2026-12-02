@@ -1,9 +1,7 @@
 # ScanDesk: one-button scanning for the Epson ES-C320W on a Mac
 
-ScanDesk is a small native Mac app (menu bar + window) that makes the Epson
-ES-C320W's **Start button work over Wi-Fi** on a Mac. Press it, or click
-**Scan Now**, and a searchable PDF lands in your folder, named from the
-document's own date and heading.
+ScanDesk is a small native Mac app (menu bar + window) that fixes the Epson
+ES-C320W's **Start button work over Wi-Fi** if you use Mac. Press the hardware button on the scanner and a searchable PDF lands on your computer over the network, no phone or computer use required.
 
 <p align="center">
   <img src="docs/screenshots/scans.png" alt="ScanDesk's main window: recent scans with a preview" width="820">
@@ -11,33 +9,23 @@ document's own date and heading.
 
 Not affiliated with or endorsed by Epson.
 
-## The button, and why this exists
+## Why was this made?
 
 <p align="center">
   <img src="docs/scan-button.svg" alt="The ES-C320W control panel. The Start button on the right is the one ScanDesk answers." width="760">
 </p>
 
-The ES-C320W is a good Wi-Fi document scanner with a Start button on the front.
-On a Mac, over Wi-Fi, that button did nothing:
+The ES-C320W is a solid Wi-Fi document scanner with a Start button on the front.
+Epson shipped Mac software that has never supported their own hardware buttons:
 
-- **Epson's Mac software scanned, but not from the button.** Set up as Epson
-  intends, scanning from the software on screen worked; pressing the hardware button
-  only flashed the lights or showed an orange error. Asked through Apple's standard
-  scanning protocol (eSCL), the scanner doesn't offer button-started scans at all.
-- **Epson's own Windows software didn't do better.** Pressing the button with it
-  set up gave the same orange error, its installer reported it couldn't start
-  scanning from the button, and a network capture showed the scanner giving up on
-  it after 8 seconds.
-- **Epson ScanSmart won't use the button** with a scanner added by IP address.
+**Epson's Mac software only scans by several clicks using their software.** If you use Epson’s six unique apps at ~700mb,  ported from PC to Mac you only get scanning from the software workflow. Pressing the hardware button on the scanner shows an orange error. Asked through Apple's standard scanning protocol (eSCL), the scanner doesn't offer button-started scans at all.
 
-So in practice Epson doesn't ship working software for this hardware's button,
-on the Mac or, in our testing, on Windows.
 
 ### How we solved it
 
-1. **Booted Windows to watch the conversation.** We ran a free Windows 11 virtual
+1. **Booted Windows to watch the conversation.** I asked the agent to run a free Windows 11 virtual
    machine (UTM) on the Mac, installed Epson's Windows software, paired it with the
-   scanner and recorded every packet while pressing the button.
+   scanner and it recorded every packet while pressing the hardware button.
 2. **Decoded the button signal.** A press multicasts an SLPv2 request
    (`service:NetScanMonitor-agent`) asking for the computer it's paired with. That
    computer then gets a SOAP `JobList` call on TCP 2968. The pairing name is stored
@@ -47,9 +35,6 @@ on the Mac or, in our testing, on Windows.
    more step that Epson encrypts, gives up after about 8 seconds, and frees itself.
 4. **Scanned the moment it's free.** ScanDesk drives the scan itself with Epson's
    ESC/I-2 protocol over plain TCP, and processes the pages on the Mac.
-
-The Windows machine was only needed once, to store the pairing name in the
-scanner, and it has since been deleted.
 
 ```mermaid
 sequenceDiagram
@@ -76,7 +61,7 @@ sequenceDiagram
   or black & white, one or two sides, skip blank pages, trim short pages,
   rotation, image quality and save folder. The active profile is used for both
   the button and Scan Now.
-- **Searchable PDFs** with macOS's built-in text recognition. Nothing leaves your Mac.
+- **Searchable PDFs** with macOS's built-in text recognition. 
 - **Automatic names** like `2026-03-14 Example Energy Co.pdf`: the date written on
   the document (never a future one, so due dates are skipped) and its most
   prominent heading.
