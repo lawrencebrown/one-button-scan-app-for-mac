@@ -86,8 +86,8 @@ sequenceDiagram
 - Starts at login and runs quietly in the menu bar.
 
 <p align="center">
-  <img src="docs/screenshots/profiles.png" alt="Editing a scan profile" width="620">
-  <img src="docs/screenshots/menu.png" alt="The menu bar panel" width="260">
+  <img src="docs/screenshots/profiles.png" alt="Editing a scan profile" width="440">
+  <img src="docs/screenshots/activity.png" alt="Scanner status, the button setting for this Mac, and the activity log" width="440">
 </p>
 
 ## Install
