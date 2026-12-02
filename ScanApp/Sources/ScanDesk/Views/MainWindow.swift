@@ -35,7 +35,7 @@ struct MainWindow: View {
             ToolbarItem(placement: .status) {
                 HStack(spacing: 6) {
                     StatusDot(model: model)
-                    Text(model.state.label).lineLimit(1)
+                    Text(model.statusText).lineLimit(1)
                 }
             }
             ToolbarItem {
@@ -85,7 +85,7 @@ struct ScansView: View {
                         Button("Remove from List") { model.forget(r) }
                     }
                 }
-                .frame(minWidth: 260, idealWidth: 320)
+                .frame(minWidth: 260, idealWidth: 320, maxHeight: .infinity)
 
                 Group {
                     if let r = model.recent.first(where: { $0.id == selection }) {
@@ -103,8 +103,10 @@ struct ScansView: View {
                         ContentUnavailableView("Select a scan", systemImage: "doc.richtext")
                     }
                 }
-                .frame(minWidth: 320, maxWidth: .infinity)
+                .frame(minWidth: 320, maxWidth: .infinity, maxHeight: .infinity)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onAppear { if selection == nil { selection = model.recent.first?.id } }
         }
     }
 }
@@ -166,16 +168,17 @@ struct ProfilesView: View {
                 .buttonStyle(.borderless)
                 .padding(8)
             }
-            .frame(minWidth: 180, idealWidth: 200, maxWidth: 260)
+            .frame(minWidth: 180, idealWidth: 200, maxWidth: 260, maxHeight: .infinity)
 
             if let i = model.profiles.firstIndex(where: { $0.id == selection }) {
                 ProfileEditor(profile: $model.profiles[i])
-                    .frame(minWidth: 400, maxWidth: .infinity)
+                    .frame(minWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ContentUnavailableView("Select a profile", systemImage: "slider.horizontal.3")
-                    .frame(minWidth: 400, maxWidth: .infinity)
+                    .frame(minWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear { selection = selection ?? model.activeProfileID }
     }
 }

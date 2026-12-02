@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>The ES-C320W control panel: ScanDesk answers the start button</title>
+  <rect width="880" height="430" rx="16" fill="#ffffff"/>
+
+  <!-- Scanner, simplified front view -->
+  <g stroke="#3a3f47" stroke-width="2.5" fill="#f4f5f7" stroke-linejoin="round">
+    <path d="M150 70 L310 70 L318 150 L142 150 Z" fill="#e9ebee"/>
+    <line x1="175" y1="78" x2="170" y2="148" stroke="#b9bec6" stroke-width="2"/>
+    <line x1="285" y1="78" x2="290" y2="148" stroke="#b9bec6" stroke-width="2"/>
+    <path d="M70 150 L390 150 Q402 150 404 162 L414 300 Q415 314 401 314 L59 314 Q45 314 46 300 L56 162 Q58 150 70 150 Z"/>
+    <path d="M56 214 L404 214" stroke="#c9cdd3" stroke-width="2"/>
+    <path d="M40 314 L420 314 L432 340 L28 340 Z" fill="#e3e5e9"/>
+  </g>
+  <!-- Panel on the scanner -->
+  <rect x="236" y="232" width="150" height="40" rx="6" fill="#ffffff" stroke="#e5484d" stroke-width="3"/>
+  <g fill="#c9cdd3">
+    <rect x="243" y="250" width="16" height="16" rx="3"/><rect x="263" y="250" width="16" height="16" rx="3"/>
+    <rect x="283" y="250" width="16" height="16" rx="3"/><rect x="303" y="250" width="34" height="16" rx="3"/>
+  </g>
+  <rect x="341" y="250" width="38" height="16" rx="3" fill="#2f80ed"/>
+  <text x="230" y="370" text-anchor="middle" font-size="15" fill="#5b616b">Epson ES-C320W, front</text>
+
+  <!-- Callout lines -->
+  <path d="M386 232 L470 96" stroke="#e5484d" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+  <path d="M386 272 L470 238" stroke="#e5484d" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+
+  <!-- Enlarged control panel -->
+  <rect x="470" y="40" width="380" height="210" rx="14" fill="#fafbfc" stroke="#3a3f47" stroke-width="2.5"/>
+  <rect x="490" y="58" width="340" height="34" rx="7" fill="#ffffff" stroke="#c9cdd3" stroke-width="2"/>
+  <g font-size="12" fill="#5b616b" text-anchor="middle">
+    <circle cx="512" cy="75" r="6" fill="none" stroke="#5b616b" stroke-width="2"/>
+    <text x="560" y="80">Wi-Fi</text><text x="610" y="80">AP</text><text x="662" y="80">path</text>
+    <text x="704" y="81" font-weight="700" font-size="16">!</text>
+  </g>
+  <g stroke="#3a3f47" stroke-width="2" fill="#ffffff">
+    <rect x="490" y="104" width="48" height="48" rx="7"/>
+    <rect x="546" y="104" width="48" height="48" rx="7"/>
+    <rect x="602" y="104" width="48" height="48" rx="7"/>
+    <rect x="658" y="104" width="78" height="48" rx="7"/>
+  </g>
+  <rect x="744" y="104" width="86" height="48" rx="7" fill="#2f80ed" stroke="#1d5fbf" stroke-width="2.5"/>
+  <!-- Icons -->
+  <g stroke="#3a3f47" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <path d="M507 119 A10 10 0 1 0 521 119"/><line x1="514" y1="113" x2="514" y2="127"/>
+    <path d="M561 128 a5 5 0 0 1 0 -8 h6 M579 120 a5 5 0 0 1 0 8 h-6 M564 124 h12"/>
+    <path d="M614 124 q12 -10 24 0 M618 129 q8 -6 16 0"/><circle cx="626" cy="134" r="1.6" fill="#3a3f47"/>
+    <circle cx="697" cy="128" r="11"/><path d="M690 123 h14 l-7 11 z"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linejoin="round">
+    <path d="M787 115 l13 13 l-13 13 l-13 -13 z"/><line x1="787" y1="122" x2="787" y2="130"/>
+  </g>
+  <circle cx="787" cy="134" r="1.6" fill="#ffffff"/>
+  <g font-size="13" fill="#3a3f47" text-anchor="middle">
+    <text x="514" y="172">Power</text><text x="570" y="172">Wi-Fi</text><text x="570" y="187">connect</text>
+    <text x="626" y="172">Wi-Fi</text><text x="697" y="172">Stop</text>
+    <text x="787" y="172" font-weight="700" fill="#1d5fbf">Start</text>
+  </g>
+  <text x="660" y="225" text-anchor="middle" font-size="15" fill="#1d5fbf" font-weight="600">Press Start: ScanDesk answers it over Wi-Fi</text>
+
+  <!-- Flow underneath -->
+  <g font-size="14" fill="#3a3f47">
+    <rect x="470" y="290" width="380" height="122" rx="12" fill="#f0f6ff" stroke="#bcd5fa" stroke-width="1.5"/>
+    <text x="490" y="318">1. Load paper and press <tspan font-weight="700" fill="#1d5fbf">Start</tspan></text>
+    <text x="490" y="344">2. The scanner calls the Mac; ScanDesk answers</text>
+    <text x="490" y="370">3. About 10 s later the pages feed through</text>
+    <text x="490" y="396">4. A searchable, named PDF appears in your folder</text>
+  </g>
+</svg>

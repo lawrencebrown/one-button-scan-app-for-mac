@@ -206,7 +206,13 @@ final class ESCI2Session {
 
     /// Cheap reachability check on the scanner's web port (leaves 1865 alone,
     /// where half-open sessions can upset the scanner).
+    /// Requires a real HTTP reply: a network's sleep proxy can accept the
+    /// connection for a scanner that is off.
     static func isReachable(host: String) -> Bool {
-        (try? TCPConnection(host: host, port: 80, timeout: 3)) != nil
+        guard let c = try? TCPConnection(host: host, port: 80, timeout: 3) else { return false }
+        c.setTimeout(3)
+        guard (try? c.send(Array("HEAD / HTTP/1.0\r\nHost: \(host)\r\n\r\n".utf8))) != nil,
+              let reply = c.recvSome(max: 64) else { return false }
+        return reply.count >= 5 && Array(reply[0..<5]) == Array("HTTP/".utf8)
     }
 }

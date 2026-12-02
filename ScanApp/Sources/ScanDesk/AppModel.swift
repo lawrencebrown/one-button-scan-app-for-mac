@@ -56,6 +56,12 @@ final class AppModel: ObservableObject {
     private var listener: ButtonListener?
     private var connecting = false
 
+    /// Status line for the toolbar and menu: the scan state, or why scanning isn't possible.
+    var statusText: String {
+        if state == .idle && !scannerOnline { return "Scanner offline" }
+        return state.label
+    }
+
     var activeProfile: Profile {
         profiles.first { $0.id == activeProfileID } ?? profiles.first ?? Profile(name: "Documents")
     }
@@ -91,16 +97,29 @@ final class AppModel: ObservableObject {
         connecting = true
         let host = scannerHost.trimmingCharacters(in: .whitespaces)
         Task {
-            var name = host
-            if name.isEmpty {
-                name = await ScannerDiscovery.find() ?? ""
+            // Bonjour first; a sleeping scanner may not answer it, so fall back
+            // to the address where it was last found.
+            var candidates = [host]
+            if host.isEmpty {
+                candidates = [await ScannerDiscovery.find() ?? ""]
+                candidates += [UserDefaults.standard.string(forKey: "lastScannerHost") ?? "",
+                               UserDefaults.standard.string(forKey: "lastScannerIP") ?? ""]
             }
-            let target = name
+            let names = candidates.filter { !$0.isEmpty }
             let found: (ip: String, online: Bool, client: String?)? = await Task.detached {
-                guard !target.isEmpty, let ip = Net.resolve(target) else { return nil }
-                let online = ESCI2Session.isReachable(host: ip)
-                return (ip, online, online ? ButtonListener.readClientName(scannerIP: ip) : nil)
+                for name in names {
+                    guard let ip = Net.resolve(name), ESCI2Session.isReachable(host: ip) else { continue }
+                    return (ip, true, ButtonListener.readClientName(scannerIP: ip))
+                }
+                return nil
             }.value
+            let target = names.first ?? ""
+            if let found, host.isEmpty {
+                if let n = names.first, n != found.ip, Net.resolve(n) == found.ip {
+                    UserDefaults.standard.set(n, forKey: "lastScannerHost")
+                }
+                UserDefaults.standard.set(found.ip, forKey: "lastScannerIP")
+            }
             connecting = false
             guard let found, found.online else {
                 if scannerOnline || scannerIP == nil { addLog(host.isEmpty ? "No scanner found on the network; retrying every 30 s" : "Scanner \(host) not found; retrying every 30 s") }

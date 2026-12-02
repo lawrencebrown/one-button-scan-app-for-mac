@@ -17,6 +17,33 @@ struct Profile: Codable, Identifiable, Hashable {
     var autoName = true                  // name from the page's date and heading
     var revealInFinder = false
 
+    init(name: String, resolution: Int = 300, colour: ColourMode = .colour, jpegQuality: Int = 85) {
+        self.name = name
+        self.resolution = resolution
+        self.colour = colour
+        self.jpegQuality = jpegQuality
+    }
+
+    /// Missing keys take their defaults, so profiles saved by an older
+    /// version still load after new settings are added.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = Profile(name: "")
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        name = try c.decodeIfPresent(String.self, forKey: .name) ?? "Profile"
+        resolution = try c.decodeIfPresent(Int.self, forKey: .resolution) ?? d.resolution
+        colour = try c.decodeIfPresent(ColourMode.self, forKey: .colour) ?? d.colour
+        doubleSided = try c.decodeIfPresent(Bool.self, forKey: .doubleSided) ?? d.doubleSided
+        skipBlankPages = try c.decodeIfPresent(Bool.self, forKey: .skipBlankPages) ?? d.skipBlankPages
+        trimBottom = try c.decodeIfPresent(Bool.self, forKey: .trimBottom) ?? d.trimBottom
+        rotate = try c.decodeIfPresent(Int.self, forKey: .rotate) ?? d.rotate
+        jpegQuality = try c.decodeIfPresent(Int.self, forKey: .jpegQuality) ?? d.jpegQuality
+        folder = try c.decodeIfPresent(String.self, forKey: .folder) ?? d.folder
+        searchable = try c.decodeIfPresent(Bool.self, forKey: .searchable) ?? d.searchable
+        autoName = try c.decodeIfPresent(Bool.self, forKey: .autoName) ?? d.autoName
+        revealInFinder = try c.decodeIfPresent(Bool.self, forKey: .revealInFinder) ?? d.revealInFinder
+    }
+
     var folderURL: URL { URL(fileURLWithPath: (folder as NSString).expandingTildeInPath, isDirectory: true) }
 
     static let defaults: [Profile] = [

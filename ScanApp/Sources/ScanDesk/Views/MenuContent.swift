@@ -10,7 +10,7 @@ struct MenuContent: View {
             HStack(spacing: 10) {
                 StatusDot(model: model)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(model.state.label).font(.headline).lineLimit(2)
+                    Text(model.statusText).font(.headline).lineLimit(2)
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
