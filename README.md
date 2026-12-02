@@ -1,7 +1,7 @@
 # ScanDesk: one-button scanning for the Epson ES-C320W on a Mac
 
-ScanDesk is a small native Mac app (menu bar + window) that fixes the Epson
-ES-C320W's **Start button work over Wi-Fi** if you use Mac. Press the hardware button on the scanner and a searchable PDF lands on your computer over the network, no phone or computer use required.
+ScanDesk is a small native Mac app (menu bar + window) that makes the Epson
+ES-C320W's **Start button work over Wi-Fi** on a Mac. Press the hardware button on the scanner and a searchable PDF lands on your Mac over the network, with no need to touch your phone or computer.
 
 <p align="center">
   <img src="docs/screenshots/scans.png" alt="ScanDesk's main window: recent scans with a preview" width="820">
@@ -16,9 +16,9 @@ Not affiliated with or endorsed by Epson.
 </p>
 
 The ES-C320W is a solid Wi-Fi document scanner with a Start button on the front.
-Epson shipped Mac software that has never supported their own hardware buttons:
+In our testing, Epson's Mac software didn't support the scanner's own hardware button:
 
-**Epson's Mac software only scans by several clicks using their software.** If you use Epson’s six unique apps at ~700mb,  ported from PC to Mac you only get scanning from the software workflow. Pressing the hardware button on the scanner shows an orange error. Asked through Apple's standard scanning protocol (eSCL), the scanner doesn't offer button-started scans at all.
+**Epson's Mac software only scans by several clicks using their software.** Epson's suite of apps (around 700 MB, ported from PC to Mac) only lets you start a scan from the software. Pressing the hardware button on the scanner shows an orange error. Asked through Apple's standard scanning protocol (eSCL), the scanner doesn't offer button-started scans at all.
 
 
 ### How we solved it
